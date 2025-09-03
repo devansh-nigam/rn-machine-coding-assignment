@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Native Machine Coding Assignment</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <h1>React Native Machine Coding Assignment</h1>
+        <p class="subtitle">
+          Build a two-screen mobile application with form inputs and feedback
+        </p>
+      </header>
+
+      <!-- Assignment Overview -->
+      <section class="overview">
+        <h2>Assignment Overview</h2>
+        <div class="requirements">
+          <div class="requirement-card">
+            <h3>📱 Screen 1: User Information Form</h3>
+            <ul>
+              <li>Name input field</li>
+              <li>Phone number input field</li>
+              <li>State selection dropdown</li>
+              <li>City input field</li>
+              <li>Next button to proceed</li>
+            </ul>
+          </div>
+          <div class="requirement-card">
+            <h3>📋 Screen 2: Feedback Page</h3>
+            <ul>
+              <li>Display collected information</li>
+              <li>Show confirmation message</li>
+              <li>Allow user to go back and edit</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prototype Screens -->
+      <section class="prototype">
+        <h2>Expected UI Design</h2>
+        <div class="screens-container">
+          <!-- Screen 1: Form -->
+          <div class="phone-mockup">
+            <div class="phone-header">
+              <div class="status-bar">
+                <span class="time">9:41</span>
+                <div class="status-icons">
+                  <span class="signal">📶</span>
+                  <span class="wifi">📶</span>
+                  <span class="battery">🔋</span>
+                </div>
+              </div>
+              <div class="nav-bar">
+                <button
+                  class="nav-btn back-btn disabled"
+                  id="header-back-btn"
+                  onclick="goBack()"
+                >
+                  Back
+                </button>
+                <h3>User Information</h3>
+                <button
+                  class="nav-btn next-btn disabled"
+                  id="header-next-btn"
+                  onclick="showScreen2()"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+            <div class="phone-content">
+              <form class="form-container">
+                <div class="input-group" id="name-group">
+                  <label for="name">Full Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name (min 4 characters)"
+                    value=""
+                  />
+                  <div class="validation-message" id="name-validation"></div>
+                </div>
+
+                <div class="input-group hidden" id="phone-group">
+                  <label for="phone">Phone Number</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter 10-digit mobile number"
+                    value=""
+                  />
+                  <div class="validation-message" id="phone-validation"></div>
+                </div>
+
+                <div class="input-group hidden" id="state-group">
+                  <label for="state">State</label>
+                  <select id="state">
+                    <option value="">Select State</option>
+                    <option value="KA">Karnataka</option>
+                    <option value="MH">Maharashtra</option>
+                  </select>
+                  <div class="validation-message" id="state-validation"></div>
+                </div>
+
+                <div class="input-group hidden" id="city-group">
+                  <label for="city">City</label>
+                  <select id="city">
+                    <option value="">Select City</option>
+                  </select>
+                  <div class="validation-message" id="city-validation"></div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Screen 2: Feedback -->
+          <div class="phone-mockup" id="screen2" style="display: none">
+            <div class="phone-header">
+              <div class="status-bar">
+                <span class="time">9:41</span>
+                <div class="status-icons">
+                  <span class="signal">📶</span>
+                  <span class="wifi">📶</span>
+                  <span class="battery">🔋</span>
+                </div>
+              </div>
+              <div class="nav-bar">
+                <button class="nav-btn back-btn" onclick="showScreen1()">
+                  Back
+                </button>
+                <h3>Feedback</h3>
+                <button
+                  class="nav-btn submit-btn disabled"
+                  id="feedback-submit-btn"
+                  onclick="showThankYouModal()"
+                >
+                  Submit
+                </button>
+              </div>
+            </div>
+            <div class="phone-content">
+              <div class="feedback-container">
+                <div class="success-icon">✅</div>
+                <h2>Review your info</h2>
+                <p class="success-message">
+                  Thank you for providing your information. Here's what we
+                  received:
+                </p>
+
+                <div class="info-summary">
+                  <div class="info-item">
+                    <span class="label">Name:</span>
+                    <span class="value">Rajesh Kumar</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="label">Phone:</span>
+                    <span class="value">9876543210</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="label">State:</span>
+                    <span class="value">Maharashtra</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="label">City:</span>
+                    <span class="value">Mumbai</span>
+                  </div>
+                </div>
+
+                <div class="rating-section">
+                  <h3>How would you rate your experience?</h3>
+                  <div class="star-rating" id="star-rating">
+                    <span class="star" data-rating="1">⭐</span>
+                    <span class="star" data-rating="2">⭐</span>
+                    <span class="star" data-rating="3">⭐</span>
+                    <span class="star" data-rating="4">⭐</span>
+                    <span class="star" data-rating="5">⭐</span>
+                  </div>
+                  <p class="rating-text" id="rating-text">Tap to rate</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Requirements -->
+      <!--
+       <section class="technical-requirements">
+         <h2>Technical Requirements</h2>
+         <div class="tech-grid">
+           <div class="tech-card">
+             <h3>🎯 Core Features</h3>
+             <ul>
+               <li>React Native navigation between screens</li>
+               <li>Form validation for all inputs</li>
+               <li>State management for form data</li>
+               <li>Responsive UI design</li>
+             </ul>
+           </div>
+           <div class="tech-card">
+             <h3>📱 UI/UX Requirements</h3>
+             <ul>
+               <li>Clean, modern interface</li>
+               <li>Proper input types and validation</li>
+               <li>Loading states and feedback</li>
+               <li>Error handling and display</li>
+             </ul>
+           </div>
+           <div class="tech-card">
+             <h3>🔧 Technical Stack</h3>
+             <ul>
+               <li>React Native (latest stable)</li>
+               <li>React Navigation</li>
+               <li>Form handling library (optional)</li>
+               <li>State management (Context/Redux)</li>
+             </ul>
+           </div>
+           <div class="tech-card">
+             <h3>⏱️ Time Limit</h3>
+             <ul>
+               <li>Total time: 90 minutes</li>
+               <li>Planning: 10 minutes</li>
+               <li>Implementation: 70 minutes</li>
+               <li>Testing & Polish: 10 minutes</li>
+             </ul>
+           </div>
+         </div>
+       </section>
+
+       <!-- Evaluation Criteria -->
+      <!--
+       <section class="evaluation">
+         <h2>Evaluation Criteria</h2>
+         <div class="criteria-grid">
+           <div class="criteria-item">
+             <h4>Code Quality (25%)</h4>
+             <p>
+               Clean, readable code with proper structure and naming conventions
+             </p>
+           </div>
+           <div class="criteria-item">
+             <h4>Functionality (30%)</h4>
+             <p>
+               All features working correctly with proper validation and error
+               handling
+             </p>
+           </div>
+           <div class="criteria-item">
+             <h4>UI/UX (25%)</h4>
+             <p>
+               Intuitive interface, good user experience, and responsive design
+             </p>
+           </div>
+           <div class="criteria-item">
+             <h4>React Native Best Practices (20%)</h4>
+             <p>
+               Proper use of React Native components, navigation, and state
+               management
+             </p>
+           </div>
+         </div>
+       </section>
+       -->
+
+      <!-- Instructions -->
+      <section class="instructions">
+        <h2>Instructions for Candidates</h2>
+        <div class="instruction-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Setup</h3>
+              <p>
+                Create a new React Native project using your preferred method
+                (Expo CLI, React Native CLI, etc.)
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Screen 1 Implementation</h3>
+              <p>
+                Build the user information form with all four input fields and
+                implement form validation
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Navigation</h3>
+              <p>
+                Set up navigation between the two screens using React Navigation
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Screen 2 Implementation</h3>
+              <p>
+                Create the feedback/confirmation screen that displays the
+                collected information
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h3>Polish & Test</h3>
+              <p>
+                Add final touches, test all functionality, and ensure the app
+                works smoothly
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Thank You Modal -->
+    <div class="modal-overlay" id="thank-you-modal">
+      <div class="modal-content">
+        <div class="modal-icon">🎉</div>
+        <h2>Thank you for your time</h2>
+        <p>Your feedback has been submitted successfully.</p>
+        <button class="modal-close-btn" onclick="closeThankYouModal()">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
