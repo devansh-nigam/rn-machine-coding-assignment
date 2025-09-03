@@ -133,7 +133,7 @@ Open `index.html` in your browser to see the expected UI design. The prototype i
 ### Step 2: Screen 1 Implementation
 
 1. Create the user information form
-2. Implement all four input fields
+2. Implement all four fields
 3. Add form validation
 4. Style the form components
 
